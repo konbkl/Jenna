@@ -10,8 +10,8 @@ from typing import Union
 
 import aiohttp
 import yt_dlp
-from KavyaMusic.enums import MessageEntityType
-from KavyaMusic.types import Message
+from ftmgram.enums import MessageEntityType
+from ftmgram.types import Message
 
 try:
     from py_yt import Playlist, VideosSearch
