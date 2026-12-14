@@ -27,32 +27,6 @@ BOT_LINK = getenv("BOT_LINK", "https://t.me/royal_musics_bot")
 
 MONGO_DB_URI = getenv("MONGO_DB_URI")
 
-# ✅ JioSaavn Working API Added Here
-JIOSAAVN_API = getenv("JIOSAAVN_API", "https://saavn.me/search/songs?query=")
-
-# ----------------- API RACING CONFIGURATION -----------------
-# 1. Beta API Hub Gateway (Lily API Hub - Primary High-Speed Media API)
-BETA_API_URL = getenv("BETA_API_URL", "https://lily-api-hub-production.up.railway.app/v1")
-BETA_API_KEY = getenv("BETA_API_KEY", "beta_test_Kut1_pr7Xe2XpKsG3ShKcKFI-uFsB2Iw1lTMJ9w7Z1w")
-
-# 2. Shruti API (Secondary Fallback)
-API_URL = getenv("API_URL", "https://api.shrutibots.site")
-API_KEY = getenv("API_KEY", "")
-
-# 3. Xbit API
-YTPROXY_URL = getenv("YTPROXY_URL", "https://tgapi.xbitcode.com")
-YT_API_KEY = getenv("YT_API_KEY", "")
-
-# 4. Worker API
-WORKER_FALLBACK_API_URL = getenv("WORKER_FALLBACK_API_URL", "https://youtubenewapi.skybotsdeveloper.workers.dev")
-WORKER_FALLBACK_API_KEY = getenv("WORKER_FALLBACK_API_KEY", "")
-
-# 5. Inflex API
-INFLEX_API_URL = getenv("INFLEX_API_URL", "https://teaminflex.xyz")
-INFLEX_API_KEY = getenv("INFLEX_API_KEY", "")
-
-
-
 DURATION_LIMIT_MIN = int(getenv("DURATION_LIMIT", 17000))
 
 LOGGER_ID = int(getenv("LOGGER_ID", "0"))
@@ -118,17 +92,31 @@ STRING2 = _clean_session("STRING_SESSION2")
 STRING3 = _clean_session("STRING_SESSION3")
 STRING4 = _clean_session("STRING_SESSION4")
 
-START_IMG_URL = getenv("START_IMG_URL", "https://files.catbox.moe/pozv5s.jpg").split()
-HELP_IMG_URL = getenv("HELP_IMG_URL", "https://files.catbox.moe/dk92ep.jpg").split()
-PING_IMG_URL = getenv("PING_IMG_URL", "https://files.catbox.moe/wktt8l.jpg").split()
+_CATBOX_IMAGES = (
+    "https://files.catbox.moe/h67ict.jpg "
+    "https://files.catbox.moe/dfo4yz.jpg "
+    "https://files.catbox.moe/l8w2zg.jpg "
+    "https://files.catbox.moe/55a8du.jpg "
+    "https://files.catbox.moe/gorcgt.jpg "
+    "https://files.catbox.moe/0tdr53.jpg "
+    "https://files.catbox.moe/hrt6gl.jpg "
+    "https://files.catbox.moe/9307si.jpg "
+    "https://files.catbox.moe/ab56js.jpg "
+    "https://files.catbox.moe/dmfv92.jpg "
+    "https://files.catbox.moe/n42yyq.jpg"
+)
 
-PLAYLIST_IMG_URL = getenv("PLAYLIST_IMG_URL", "https://files.catbox.moe/6r97s4.jpg https://files.catbox.moe/huqcbp.jpg https://files.catbox.moe/gbx3h3.jpg https://files.catbox.moe/6f5azl.jpg").split()
-STATS_IMG_URL = getenv("STATS_IMG_URL", "https://files.catbox.moe/6r97s4.jpg")
-TELEGRAM_AUDIO_URL = getenv("TELEGRAM_AUDIO_URL", "https://files.catbox.moe/6f5azl.jpg").split()
-TELEGRAM_VIDEO_URL = getenv("TELEGRAM_VIDEO_URL", "https://files.catbox.moe/6r97s4.jpg").split()
-STREAM_IMG_URL = getenv("STREAM_IMG_URL", "https://files.catbox.moe/6r97s4.jpg").split()
+START_IMG_URL = getenv("START_IMG_URL", _CATBOX_IMAGES).split()
+HELP_IMG_URL = getenv("HELP_IMG_URL", _CATBOX_IMAGES).split()
+PING_IMG_URL = getenv("PING_IMG_URL", _CATBOX_IMAGES).split()
+PLAYLIST_IMG_URL = getenv("PLAYLIST_IMG_URL", _CATBOX_IMAGES).split()
+
+STATS_IMG_URL = getenv("STATS_IMG_URL", "https://files.catbox.moe/h67ict.jpg")
+TELEGRAM_AUDIO_URL = getenv("TELEGRAM_AUDIO_URL", _CATBOX_IMAGES).split()
+TELEGRAM_VIDEO_URL = getenv("TELEGRAM_VIDEO_URL", _CATBOX_IMAGES).split()
+STREAM_IMG_URL = getenv("STREAM_IMG_URL", _CATBOX_IMAGES).split()
 SOUNCLOUD_IMG_URL = getenv("SOUNCLOUD_IMG_URL", "https://i.ibb.co/S4sPf3q8/soundcloud.jpg").split()
-YOUTUBE_IMG_URL = getenv("YOUTUBE_IMG_URL", "https://files.catbox.moe/6r97s4.jpg").split()
+YOUTUBE_IMG_URL = getenv("YOUTUBE_IMG_URL", _CATBOX_IMAGES).split()
 SPOTIFY_ARTIST_IMG_URL = getenv("SPOTIFY_ARTIST_IMG_URL", "https://i.ibb.co/XZfMS8Db/spotify.jpg").split()
 SPOTIFY_ALBUM_IMG_URL = getenv("SPOTIFY_ALBUM_IMG_URL", "https://i.ibb.co/XZfMS8Db/spotify.jpg").split()
 SPOTIFY_PLAYLIST_IMG_URL = getenv("SPOTIFY_PLAYLIST_IMG_URL", "https://i.ibb.co/XZfMS8Db/spotify.jpg").split()
@@ -139,8 +127,6 @@ lyrical = {}
 votemode = {}
 autoclean = []
 confirmer = {}
-
-START_IMG_URL = getenv("START_IMG_URL", "https://files.catbox.moe/n22tbs.jpg").split()
 
 def time_to_seconds(time):
     return sum(int(x) * 60**i for i, x in enumerate(reversed(str(time).split(":"))))
@@ -153,14 +139,14 @@ if SUPPORT_CHANNEL and not re.match("(?:http|https)://", SUPPORT_CHANNEL):
 if SUPPORT_CHAT and not re.match("(?:http|https)://", SUPPORT_CHAT):
     raise SystemExit("[ERROR] - SUPPORT_CHAT url must start with https://")
 
-CMBOT = [ "💞", "🥂", "🔍", "🧪", "⚡️", "🔥", "🦋", "🎩", "🌈", "🍷",
+CMBOT = [
+    "💞", "🥂", "🔍", "🧪", "⚡️", "🔥", "🦋", "🎩", "🌈", "🍷",
     "🥃", "🥤", "🕊️", "💌", "🧨", "✨", "💥", "💯", "🌟", "⚡️",
     "❤️", "😍", "🥰", "😘", "😂", "🤣", "😱", "😡", "👏", "🙏",
     "🎉", "🎊", "🎶", "🎵", "🎧", "🎸", "🎹", "🥁", "🎺", "🎷",
     "🔥", "⚡️", "💫", "🌙", "☀️", "🌈", "❄️", "🌸", "🌺", "🌹",
-    "🦋", "🕊️", "🐍", "🐯", "🦁", "🐺", "🐉", "🦅", "🦄", "🐎"
-
-    ]
+    "🦋", "🕊️", "🐍", "🐯", "🦁", "🐺", "🐉", "🦅", "🦄", "🐎",
+]
 
 EFFECT_ID = [
     5046509860389126442,
